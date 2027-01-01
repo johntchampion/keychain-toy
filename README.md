@@ -36,4 +36,15 @@ Save one frame as an image without opening a window:
 | Scroll wheel up / down | Mouse wheel, or `]` / `[` for one click at a time |
 | Quit | Escape or close the window |
 
-See [PLAN.md](PLAN.md) for the build plan.
+The bracket keys help on a trackpad, which sends many scroll events per swipe.
+
+## Hardware
+
+The real device will be built on an ESP32-S3. The breadboard prototype will use an Arduino Nano ESP32 and a 1.69" ST7789 display.
+
+Still to confirm once the parts arrive:
+
+- **Screen orientation.** The code assumes the screen is mounted sideways, 280 wide by 240 tall, with the D-pad on its left and A/B on its right. If it is upright, swap the two numbers in `core/include/toy/device.hpp`.
+- **Frame rate.** 30 frames per second is a starting target. The real limit has to be measured on the breadboard.
+
+The next step is a `firmware/` ESP-IDF project that links the same `core/` and supplies the display, buttons, encoder and buzzer.
