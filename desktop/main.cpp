@@ -8,6 +8,7 @@
 #include "frame_pacer.hpp"
 #include "sdl_session.hpp"
 #include "toy/canvas.hpp"
+#include "toy/input.hpp"
 
 namespace {
 
@@ -22,10 +23,11 @@ void runUntilQuit() {
   SdlSession session(SDL_INIT_VIDEO);
   DesktopWindow window;
   DesktopControls controls;
+  toy::Input input;
   FramePacer pacer;
 
   while (!controls.quitRequested()) {
-    controls.pollEvents();
+    controls.readFrame(input);
     drawPlaceholder();
     window.show(canvas);
     pacer.waitForNextFrame();
