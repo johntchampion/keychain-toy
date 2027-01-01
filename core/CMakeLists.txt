@@ -1,2 +1,5 @@
-add_library(toy_core INTERFACE)
-target_include_directories(toy_core INTERFACE include)
+add_library(toy_core STATIC
+  src/canvas.cpp
+)
+target_include_directories(toy_core PUBLIC include)
+target_compile_options(toy_core PRIVATE -fno-exceptions -fno-rtti)

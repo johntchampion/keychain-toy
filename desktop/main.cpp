@@ -7,8 +7,16 @@
 #include "desktop_window.hpp"
 #include "frame_pacer.hpp"
 #include "sdl_session.hpp"
+#include "toy/canvas.hpp"
 
 namespace {
+
+toy::Canvas canvas;
+
+void drawPlaceholder() {
+  canvas.clear(toy::rgb(30, 40, 80));
+  canvas.fillRect(132, 112, 16, 16, toy::rgb(255, 200, 60));
+}
 
 void runUntilQuit() {
   SdlSession session(SDL_INIT_VIDEO);
@@ -18,7 +26,8 @@ void runUntilQuit() {
 
   while (!controls.quitRequested()) {
     controls.pollEvents();
-    window.showBlank();
+    drawPlaceholder();
+    window.show(canvas);
     pacer.waitForNextFrame();
   }
 }
