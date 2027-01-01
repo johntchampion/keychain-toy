@@ -6,5 +6,6 @@ add_executable(keychain_toy
   desktop_controls.cpp
   desktop_window.cpp
   frame_pacer.cpp
+  screenshot.cpp
 )
 target_link_libraries(keychain_toy PRIVATE toy_core SDL2::SDL2)

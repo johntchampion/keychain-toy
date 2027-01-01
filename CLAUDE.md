@@ -9,6 +9,7 @@ cmake -B build
 cmake --build build
 ctest --test-dir build --output-on-failure
 ./build/desktop/keychain_toy
+./build/desktop/keychain_toy --screenshot frame.bmp   # no window
 ```
 
 ## Rules for core code

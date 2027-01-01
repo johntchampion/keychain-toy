@@ -20,6 +20,12 @@ ctest --test-dir build --output-on-failure
 ./build/desktop/keychain_toy
 ```
 
+Save one frame as an image without opening a window:
+
+```bash
+./build/desktop/keychain_toy --screenshot frame.bmp
+```
+
 ## Controls
 
 | Device | Computer |

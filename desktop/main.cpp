@@ -1,12 +1,14 @@
 #include <SDL.h>
 
 #include <cstdio>
+#include <cstring>
 #include <exception>
 
 #include "desktop_buzzer.hpp"
 #include "desktop_controls.hpp"
 #include "desktop_window.hpp"
 #include "frame_pacer.hpp"
+#include "screenshot.hpp"
 #include "sdl_session.hpp"
 #include "toy/canvas.hpp"
 #include "toy/demo_game.hpp"
@@ -34,15 +36,36 @@ void playUntilQuit(toy::Game& game) {
   }
 }
 
+void drawScreenshot(const toy::Game& game, const char* filePath) {
+  game.draw(canvas);
+  saveScreenshot(canvas, filePath);
+}
+
+bool isScreenshotRequest(int argumentCount, char** arguments) {
+  return argumentCount == 3 && std::strcmp(arguments[1], "--screenshot") == 0;
+}
+
+int runCommand(int argumentCount, char** arguments) {
+  toy::DemoGame game;
+  if (argumentCount == 1) {
+    playUntilQuit(game);
+    return 0;
+  }
+  if (isScreenshotRequest(argumentCount, arguments)) {
+    drawScreenshot(game, arguments[2]);
+    return 0;
+  }
+  std::fprintf(stderr, "usage: keychain_toy [--screenshot <file.bmp>]\n");
+  return 2;
+}
+
 }  // namespace
 
-int main(int, char**) {
+int main(int argumentCount, char** arguments) {
   try {
-    toy::DemoGame game;
-    playUntilQuit(game);
+    return runCommand(argumentCount, arguments);
   } catch (const std::exception& error) {
     std::fprintf(stderr, "keychain_toy: %s\n", error.what());
     return 1;
   }
-  return 0;
 }
